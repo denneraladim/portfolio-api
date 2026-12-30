@@ -16,15 +16,6 @@ app.use((_req, res, next) => {
   next();
 });
 
-/**
- * @swagger
- * /health:
- *   get:
- *     summary: Verifica se a API está no ar
- *     responses:
- *       200:
- *         description: API no ar
- */
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });

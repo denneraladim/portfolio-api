@@ -10,10 +10,18 @@ const options: swaggerJSDoc.Options = {
       version: '1.0.0',
       description: 'Documentação da API do meu portfólio.',
     },
-    // Endereço relativo: o Swagger chama o mesmo servidor que abriu a página
-    servers: [{ url: '/' }],
+    servers: [
+      {
+        url: 'http://localhost:3000',
+        description: 'Servidor Local',
+      },
+      {
+        url: 'https://portfolio-api-kw1f.onrender.com',
+        description: 'Servidor de Produção (Render)',
+      },
+    ],
   },
-  apis: ['./src/server.ts', './src/routes/*.ts'],
+  apis: ['./src/routes/*.ts'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
