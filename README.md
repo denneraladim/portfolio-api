@@ -29,9 +29,12 @@ Crie um arquivo `.env` na raiz, usando o `.env.example` como modelo:
 ```
 PORT=3000
 CORS_ORIGIN=http://localhost:5173
+MODO_DESENVOLVIMENTO=true
 ```
 
 `CORS_ORIGIN` é o endereço do site que pode consumir a API. Para liberar mais de um, separe por vírgula, sem espaços.
+
+Com `MODO_DESENVOLVIMENTO=true`, a documentação Swagger fica em http://localhost:3000/api-docs.
 
 Depois inicie o servidor:
 

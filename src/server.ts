@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express, { type ErrorRequestHandler } from 'express';
 import { corsConfigurado } from './config/cors';
+import { setupSwagger } from './config/swagger';
 import projectsRoutes from './routes/projectsRoutes';
 
 const app = express();
@@ -15,11 +16,24 @@ app.use((_req, res, next) => {
   next();
 });
 
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: Verifica se a API está no ar
+ *     responses:
+ *       200:
+ *         description: API no ar
+ */
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
 app.use(projectsRoutes);
+
+if (process.env.MODO_DESENVOLVIMENTO === 'true') {
+  setupSwagger(app);
+}
 
 const tratarErro: ErrorRequestHandler = (erro, _req, res, _next) => {
   const status = erro.status ?? 500;
