@@ -2,9 +2,13 @@
   "name": "portfolio-api",
   "version": "1.0.0",
   "description": "Node e Typescript",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -13,9 +17,14 @@
   "keywords": [],
   "author": "",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/denneraladim/portfolio-api/issues"
   },
-  "homepage": "https://github.com/denneraladim/portfolio-api#readme"
+  "homepage": "https://github.com/denneraladim/portfolio-api#readme",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
 }
