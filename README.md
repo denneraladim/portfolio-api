@@ -2,6 +2,15 @@
 
 API do meu portfólio, feita com Node.js, TypeScript e Express.
 
+## API publicada
+
+Hospedada no Render: https://portfolio-api-kw1f.onrender.com
+
+- [Verificar se está no ar](https://portfolio-api-kw1f.onrender.com/health)
+- [Ver os projetos](https://portfolio-api-kw1f.onrender.com/projects)
+
+No plano gratuito, o primeiro acesso após um tempo sem uso pode demorar cerca de um minuto.
+
 ## Requisitos
 
 - Node.js 22.9 ou superior
