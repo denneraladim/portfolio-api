@@ -1,8 +1,8 @@
 # Portfólio API (Node)
 
-API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no meu portfólio, cujo código fica no repositório [portfolio-frontend](https://github.com/denneraladim/portfolio-frontend).
+API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no meu portfólio.
 
-🔗 Site que usa esta API: https://portfolio-frontend-topaz-pi.vercel.app/
+🔗 API online: https://portfolio-api-kw1f.onrender.com/projects
 
 > API somente leitura: a lista de projetos fica no próprio código, sem banco de dados.
 
@@ -80,7 +80,7 @@ Disponível **somente em modo de desenvolvimento**: adicione `MODO_DESENVOLVIMEN
 
 ## Testes
 
-Os testes usam o [Vitest](https://vitest.dev), o mesmo do frontend. Eles não sobem a API e não precisam de `.env`.
+Os testes usam o [Vitest](https://vitest.dev). Eles não sobem a API e não precisam de `.env`.
 
 ```bash
 npm test
@@ -122,7 +122,7 @@ Os campos `url_github_backend` e `imagem` são opcionais.
 
 ## Como adicionar um projeto
 
-Inclua um item na lista em [src/controllers/ProjectsController.ts](src/controllers/ProjectsController.ts). O site busca a lista somente na API, então não é preciso cadastrar o projeto nele. Se o projeto tiver imagem, coloque o arquivo na pasta `public/projetos/` do site.
+Inclua um item na lista em [src/controllers/ProjectsController.ts](src/controllers/ProjectsController.ts). O site busca a lista somente na API, então não é preciso cadastrar o projeto nele. Se o projeto tiver imagem, coloque o arquivo na pasta `public/projetos/` do site. Sem imagem, o card mostra o título no lugar.
 
 ## Estrutura
 
@@ -140,8 +140,6 @@ src/
 ### Render
 
 A API roda no Render: https://portfolio-api-kw1f.onrender.com/health
-
-O site fica na Vercel: https://portfolio-frontend-topaz-pi.vercel.app
 
 - As variáveis de ambiente de produção (veja [Variáveis de Ambiente](#variáveis-de-ambiente)) são configuradas no painel do Render, nunca no código.
 - No Render é usada `CORS_ORIGIN`, com o endereço do site publicado. Não defina `MODO_DESENVOLVIMENTO` nem `PORT`.
