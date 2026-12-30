@@ -4,9 +4,9 @@
   "description": "Node e Typescript",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit"
   },
@@ -32,7 +32,9 @@
     "@types/swagger-jsdoc": "^6.0.4",
     "@types/swagger-ui-express": "^4.1.8",
     "tsx": "^4.23.18",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "cors": "^2.8.6",

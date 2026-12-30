@@ -15,6 +15,7 @@ API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os p
 - [TypeScript](https://www.typescriptlang.org/)
 - [tsx](https://tsx.is/)
 - [Swagger](https://swagger.io/)
+- [Vitest](https://vitest.dev/)
 - [cors](https://github.com/expressjs/cors)
 
 ## Como rodar este projeto
@@ -47,6 +48,7 @@ Já vêm com o `npm install`. Estes foram os comandos usados para instalar cada 
       npm i --save-dev typescript tsx @types/node@22
       npm i --save-dev @types/express @types/cors
       npm i --save-dev @types/swagger-ui-express @types/swagger-jsdoc
+      npm i --save-dev vitest@4 vite@6
 
 ## Variáveis de Ambiente
 
@@ -74,6 +76,7 @@ Disponível **somente em modo de desenvolvimento**: adicione `MODO_DESENVOLVIMEN
 | `npm run build` | compila o projeto para `dist/` |
 | `npm start` | roda a versão compilada (execute o build antes) |
 | `npm run typecheck` | verifica os tipos sem compilar |
+| `npm test` | roda os testes unitários |
 
 ## Rotas
 
