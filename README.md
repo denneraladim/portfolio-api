@@ -1,28 +1,25 @@
-# portfolio-api
+# Portfólio API (Node)
 
-API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no meu portfólio, cujo código fica no repositório `portfolio-frontend`.
+API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no meu portfólio, cujo código fica no repositório [portfolio-frontend](https://github.com/denneraladim/portfolio-frontend).
 
-🔗 API online: https://portfolio-api-kw1f.onrender.com/projects
+🔗 Site que usa esta API: https://portfolio-frontend-topaz-pi.vercel.app/
 
-## Tecnologias
+> API somente leitura: a lista de projetos fica no próprio código, sem banco de dados.
 
-- [Node.js](https://nodejs.org/) e [TypeScript](https://www.typescriptlang.org/docs/)
-- [Express 5](https://expressjs.com/)
-- [CORS](https://github.com/expressjs/cors)
-- [Swagger](https://swagger.io/) (documentação das rotas em desenvolvimento)
+## Documentação
 
-## API publicada
+### Ferramentas
 
-Hospedada no Render.
+- [Node.js](https://nodejs.org/pt-br) 22.9 ou superior
+- [Express](https://expressjs.com/pt-br/) 5
+- [TypeScript](https://www.typescriptlang.org/)
+- [tsx](https://tsx.is/)
+- [Swagger](https://swagger.io/)
+- [cors](https://github.com/expressjs/cors)
 
-No plano gratuito, o primeiro acesso após um tempo sem uso pode demorar cerca de um minuto.
+## Como rodar este projeto
 
-## Requisitos
-
-- Node.js 22.9 ou superior
-- npm
-
-## Como rodar
+É preciso ter o [Node.js](https://nodejs.org/pt-br) 22.9 ou superior.
 
 ```bash
 git clone https://github.com/denneraladim/portfolio-api.git
@@ -30,23 +27,44 @@ cd portfolio-api
 npm install
 ```
 
-Crie um arquivo `.env` na raiz, usando o `.env.example` como modelo:
+### Arquivo `.env`
 
-```
-PORT=3000
-CORS_ORIGIN=http://localhost:5173
-MODO_DESENVOLVIMENTO=true
-```
+Crie o arquivo `.env` na raiz do projeto, como no exemplo em [Variáveis de Ambiente](#variáveis-de-ambiente). Ele não vai para o GitHub.
 
-`CORS_ORIGIN` é o endereço do site que pode consumir a API. Para liberar mais de um, separe por vírgula, sem espaços.
-
-Com `MODO_DESENVOLVIMENTO=true`, a documentação Swagger fica em http://localhost:3000/api-docs.
-
-Depois inicie o servidor:
+### Iniciar a aplicação
 
 ```bash
 npm run dev
 ```
+
+## Bibliotecas
+
+Já vêm com o `npm install`. Estes foram os comandos usados para instalar cada uma:
+
+      npm i express
+      npm i cors
+      npm i swagger-ui-express swagger-jsdoc
+      npm i --save-dev typescript tsx @types/node@22
+      npm i --save-dev @types/express @types/cors
+      npm i --save-dev @types/swagger-ui-express @types/swagger-jsdoc
+
+## Variáveis de Ambiente
+
+No computador, ficam no `.env` (ele não vai para o GitHub). Exemplo:
+
+```env
+MODO_DESENVOLVIMENTO=true
+```
+
+- `MODO_DESENVOLVIMENTO`: `true` só no seu computador. Liga a documentação Swagger, em `/api-docs`. Nunca defina no servidor.
+- `PORT`: porta da API. O Render define a dele sozinho; no computador não precisa definir.
+- `CORS_ORIGIN`: endereço do site que pode consumir a API. Para liberar mais de um, separe por vírgula, sem espaços. No computador não precisa definir.
+
+## Swagger (API)
+
+Disponível **somente em modo de desenvolvimento**: adicione `MODO_DESENVOLVIMENTO=true` ao `.env` do seu computador, rode `npm run dev` e abra o endereço da API com `/api-docs` no final.
+
+> Nunca defina `MODO_DESENVOLVIMENTO` no servidor. Sem ela, a documentação fica desligada.
 
 ## Scripts
 
@@ -97,15 +115,29 @@ src/
 └── server.ts      configura o Express e inicia o servidor
 ```
 
-## Publicação no Render
+## Hospedagem
 
-| Campo | Valor |
-|---|---|
-| Build Command | `npm install --include=dev && npm run build` |
-| Start Command | `npm start` |
-| Variável `CORS_ORIGIN` | endereço do site publicado |
+### Render
 
-Não defina `PORT`: o Render já faz isso.
+A API roda no Render: https://portfolio-api-kw1f.onrender.com/health
+
+O site fica na Vercel: https://portfolio-frontend-topaz-pi.vercel.app
+
+- As variáveis de ambiente de produção (veja [Variáveis de Ambiente](#variáveis-de-ambiente)) são configuradas no painel do Render, nunca no código.
+- No Render é usada `CORS_ORIGIN`, com o endereço do site publicado. Não defina `MODO_DESENVOLVIMENTO` nem `PORT`.
+- Build: `npm install --include=dev && npm run build`. Início: `npm start`.
+- No plano gratuito o servidor dorme quando fica sem uso, então o primeiro acesso pode demorar um pouco.
+
+## Arquitetura de Segurança
+
+### Proteção de dados e da API
+
+- **Somente leitura:** não há login, banco de dados, upload nem rotas que alterem informações.
+- **CORS restrito:** libera só as origens de `CORS_ORIGIN` e apenas o método `GET`.
+- **Erros genéricos:** a resposta não traz detalhes internos do servidor.
+- **Cabeçalhos:** `X-Powered-By` desativado e `X-Content-Type-Options: nosniff` nas respostas.
+- **Swagger:** só é ativado com `MODO_DESENVOLVIMENTO=true`. Não defina essa variável no Render.
+- **Variáveis de ambiente:** a configuração fica no `.env`, que não vai para o GitHub.
 
 ## Licença
 
