@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express, { type ErrorRequestHandler } from 'express';
 import { corsConfigurado } from './config/cors';
 import { setupSwagger } from './config/swagger';

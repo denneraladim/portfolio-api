@@ -8,7 +8,7 @@ API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os p
 
 - [Node.js](https://nodejs.org/) e [TypeScript](https://www.typescriptlang.org/docs/)
 - [Express 5](https://expressjs.com/)
-- [CORS](https://github.com/expressjs/cors) e [dotenv](https://github.com/motdotla/dotenv)
+- [CORS](https://github.com/expressjs/cors)
 - [Swagger](https://swagger.io/) (documentação das rotas em desenvolvimento)
 
 ## API publicada
