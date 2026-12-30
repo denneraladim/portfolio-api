@@ -47,9 +47,6 @@ npm run dev
 
 ```
 src/
-├── config/
-├── controllers/
-├── routes/
 ├── types/
 └── server.ts
 ```
