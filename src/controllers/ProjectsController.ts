@@ -4,10 +4,13 @@ import type { Project } from '../types/project';
 const projects: Project[] = [
   {
     id: 1,
-    title: 'portfolio-api',
-    description: 'API do meu portfólio',
-    technologies: ['Node.js', 'TypeScript', 'Express'],
-    repositoryUrl: 'https://github.com/denneraladim/portfolio-api',
+    titulo: 'Agência Turismo',
+    descricao:
+      'Sistema full-stack de uma agência de turismo fictícia, com área administrativa. React, TypeScript, Node.js e PostgreSQL (Neon).',
+    url: 'https://agencia-turismo-frontend.vercel.app/',
+    url_github: 'https://github.com/denneraladim/agencia-turismo-frontend',
+    url_github_backend: 'https://github.com/denneraladim/agencia-turismo-api',
+    imagem: '/projetos/agencia-turismo.png',
   },
 ];
 
