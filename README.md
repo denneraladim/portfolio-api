@@ -1,6 +1,8 @@
 # portfolio-api
 
-API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no [meu portfólio](https://portfolio-frontend-topaz-pi.vercel.app/), cujo código fica no repositório `portfolio-frontend`.
+API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no meu portfólio, cujo código fica no repositório `portfolio-frontend`.
+
+🔗 API online: https://portfolio-api-kw1f.onrender.com/projects
 
 ## Tecnologias
 
@@ -11,10 +13,7 @@ API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os p
 
 ## API publicada
 
-Hospedada no Render: https://portfolio-api-kw1f.onrender.com
-
-- [Verificar se está no ar](https://portfolio-api-kw1f.onrender.com/health)
-- [Ver os projetos](https://portfolio-api-kw1f.onrender.com/projects)
+Hospedada no Render.
 
 No plano gratuito, o primeiro acesso após um tempo sem uso pode demorar cerca de um minuto.
 
