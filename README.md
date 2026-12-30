@@ -2,8 +2,6 @@
 
 API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no [meu portfólio](https://portfolio-frontend-topaz-pi.vercel.app/), cujo código fica no repositório `portfolio-frontend`.
 
-![Página de projetos do portfólio, com o card da Agência Turismo](docs/portfolio.png)
-
 ## Tecnologias
 
 - [Node.js](https://nodejs.org/) e [TypeScript](https://www.typescriptlang.org/docs/)
