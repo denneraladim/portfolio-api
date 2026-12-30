@@ -1,6 +1,15 @@
 # portfolio-api
 
-API do meu portfólio, feita com Node.js, TypeScript e Express.
+API do meu portfólio, feita com Node.js, TypeScript e Express. Ela entrega os projetos exibidos no [meu portfólio](https://portfolio-frontend-topaz-pi.vercel.app/), cujo código fica no repositório `portfolio-frontend`.
+
+![Página de projetos do portfólio, com o card da Agência Turismo](docs/portfolio.png)
+
+## Tecnologias
+
+- [Node.js](https://nodejs.org/) e [TypeScript](https://www.typescriptlang.org/docs/)
+- [Express 5](https://expressjs.com/)
+- [CORS](https://github.com/expressjs/cors) e [dotenv](https://github.com/motdotla/dotenv)
+- [Swagger](https://swagger.io/) (documentação das rotas em desenvolvimento)
 
 ## API publicada
 
@@ -58,16 +67,48 @@ npm run dev
 | GET | `/health` | `{ "status": "ok" }` |
 | GET | `/projects` | lista de projetos do portfólio |
 
+Exemplo de resposta de `/projects`:
+
+```json
+[
+  {
+    "id": 1,
+    "titulo": "Agência Turismo",
+    "descricao": "Sistema full-stack de uma agência de turismo fictícia...",
+    "url": "https://agencia-turismo-frontend.vercel.app/",
+    "url_github": "https://github.com/denneraladim/agencia-turismo-frontend",
+    "url_github_backend": "https://github.com/denneraladim/agencia-turismo-api",
+    "imagem": "/projetos/agencia-turismo.png"
+  }
+]
+```
+
+Os campos `url_github_backend` e `imagem` são opcionais.
+
+## Como adicionar um projeto
+
+Inclua um item na lista em [src/controllers/ProjectsController.ts](src/controllers/ProjectsController.ts). O site mantém uma cópia da lista em `src/data/projetos.ts`, usada enquanto a API não responde, então inclua o item lá também. A imagem fica na pasta `public/projetos/` do site.
+
 ## Estrutura
 
 ```
 src/
-├── config/
-├── controllers/
-├── routes/
-├── types/
-└── server.ts
+├── config/        CORS e Swagger
+├── controllers/   respostas das rotas
+├── routes/        definição das rotas
+├── types/         formato dos dados
+└── server.ts      configura o Express e inicia o servidor
 ```
+
+## Publicação no Render
+
+| Campo | Valor |
+|---|---|
+| Build Command | `npm install --include=dev && npm run build` |
+| Start Command | `npm start` |
+| Variável `CORS_ORIGIN` | endereço do site publicado |
+
+Não defina `PORT`: o Render já faz isso.
 
 ## Licença
 
