@@ -41,6 +41,7 @@ npm run dev
 | Método | Rota | Resposta |
 |---|---|---|
 | GET | `/health` | `{ "status": "ok" }` |
+| GET | `/projects` | lista de projetos do portfólio |
 
 ## Estrutura
 
