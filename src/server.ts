@@ -1,1 +1,15 @@
+import express from "express";
 
+const app = express();
+const port = Number(process.env.PORT) || 3000;
+
+app.use(express.json());
+
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
+app.listen(port, (error) => {
+  if (error) throw error;
+  console.log(`Servidor rodando em http://localhost:${port}`);
+});
