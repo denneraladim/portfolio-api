@@ -1,30 +1,36 @@
-import express from "express";
-import type { Project } from "./types/project.js";
+import 'dotenv/config';
+import express, { type ErrorRequestHandler } from 'express';
+import { corsConfigurado } from './config/cors';
+import projectsRoutes from './routes/projectsRoutes';
 
 const app = express();
-const port = Number(process.env.PORT) || 3000;
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "portfolio-api",
-    description: "API do meu portfólio",
-    technologies: ["Node.js", "TypeScript", "Express"],
-    repositoryUrl: "https://github.com/denneraladim/portfolio-api",
-  },
-];
+app.disable('x-powered-by');
 
+app.use(corsConfigurado);
 app.use(express.json());
 
-app.get("/health", (_req, res) => {
-  res.json({ status: "ok" });
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
 });
 
-app.get("/projects", (_req, res) => {
-  res.json(projects);
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
-app.listen(port, (error) => {
+app.use(projectsRoutes);
+
+const tratarErro: ErrorRequestHandler = (erro, _req, res, _next) => {
+  const status = erro.status ?? 500;
+  if (status >= 500) console.error(erro);
+  res.status(status).json({ error: status >= 500 ? 'Erro interno. Tente novamente.' : 'Requisição inválida.' });
+};
+app.use(tratarErro);
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, (error) => {
   if (error) throw error;
-  console.log(`Servidor rodando em http://localhost:${port}`);
+  console.log(`Servidor rodando na porta ${PORT}`);
 });
