@@ -95,6 +95,8 @@ Cada arquivo de teste fica ao lado do código, com o nome terminado em `.test.ts
 | [ProjectsController.test.ts](src/controllers/ProjectsController.test.ts) | resposta com status 200, campos obrigatórios dos projetos e `id` sem repetição |
 | [cors.test.ts](src/config/cors.test.ts) | endereço local liberado por padrão, várias origens em `CORS_ORIGIN` e bloqueio de origem fora da lista |
 
+O GitHub roda a checagem de tipos, os testes e o build a cada push no `main` e em cada pull request ([ci.yml](.github/workflows/ci.yml)).
+
 ## Rotas
 
 | Método | Rota | Resposta |
