@@ -78,6 +78,23 @@ Disponível **somente em modo de desenvolvimento**: adicione `MODO_DESENVOLVIMEN
 | `npm run typecheck` | verifica os tipos sem compilar |
 | `npm test` | roda os testes unitários |
 
+## Testes
+
+Os testes usam o [Vitest](https://vitest.dev), o mesmo do frontend. Eles não sobem a API e não precisam de `.env`.
+
+```bash
+npm test
+```
+
+### Testes unitários
+
+Cada arquivo de teste fica ao lado do código, com o nome terminado em `.test.ts`, e chama a função direto.
+
+| Arquivo | O que confere |
+|---|---|
+| [ProjectsController.test.ts](src/controllers/ProjectsController.test.ts) | resposta com status 200, campos obrigatórios dos projetos e `id` sem repetição |
+| [cors.test.ts](src/config/cors.test.ts) | endereço local liberado por padrão, várias origens em `CORS_ORIGIN` e bloqueio de origem fora da lista |
+
 ## Rotas
 
 | Método | Rota | Resposta |
