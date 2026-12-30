@@ -84,7 +84,7 @@ Os campos `url_github_backend` e `imagem` são opcionais.
 
 ## Como adicionar um projeto
 
-Inclua um item na lista em [src/controllers/ProjectsController.ts](src/controllers/ProjectsController.ts). O site mantém uma cópia da lista em `src/data/projetos.ts`, usada enquanto a API não responde, então inclua o item lá também. A imagem fica na pasta `public/projetos/` do site.
+Inclua um item na lista em [src/controllers/ProjectsController.ts](src/controllers/ProjectsController.ts). O site busca a lista somente na API, então não é preciso cadastrar o projeto nele. Se o projeto tiver imagem, coloque o arquivo na pasta `public/projetos/` do site.
 
 ## Estrutura
 
